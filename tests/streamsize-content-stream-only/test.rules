@@ -1,0 +1,6 @@
+# content + stream_size: stream only, no packet payload fallback
+alert tcp any any -> any any (msg:"content stream_size"; flow:to_server; content:"suricata"; stream_size:either,<,10000; sid:1;)
+# content with depth + stream_size: still pkt-stream, falls back to packet payload
+alert tcp any any -> any any (msg:"content depth stream_size"; flow:to_server; content:"suricata"; depth:100; stream_size:either,<,10000; sid:2;)
+# content only: stream rule, reference
+alert tcp any any -> any any (msg:"content only"; flow:to_server; content:"suricata"; sid:3;)
