@@ -1,0 +1,31 @@
+requires:
+  min-version: 9
+
+args:
+- -k none
+
+checks:
+  # content + stream_size: matched on the stream only, no duplicate
+  # alert from the packet payload
+  - filter:
+      count: 1
+      match:
+        event_type: alert
+        alert.signature_id: 1
+        pcap_cnt: 6
+  - filter:
+      count: 1
+      match:
+        event_type: alert
+        alert.signature_id: 1
+  # content with depth + stream_size: still falls back to the packet payload
+  - filter:
+      count: 2
+      match:
+        event_type: alert
+        alert.signature_id: 2
+  - filter:
+      count: 1
+      match:
+        event_type: alert
+        alert.signature_id: 3
