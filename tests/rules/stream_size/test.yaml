@@ -7,6 +7,8 @@ args:
 
 checks:
 - filter:
+    requires:
+      lt-version: 9
     filename: rules.json
     count: 1
     match:
@@ -15,5 +17,20 @@ checks:
       mpm.pattern: "EICAR"
       flags[0]: "need_packet"
       flags[1]: "need_stream"
+      pkt_engines[0].name: "payload"
+      pkt_engines[1].name: "packet"
+# content + stream_size is a stream only rule, no packet payload fallback
+- filter:
+    requires:
+      min-version: 9
+    filename: rules.json
+    count: 1
+    match:
+      id: 1
+      type: "stream"
+      mpm.buffer: "payload"
+      mpm.pattern: "EICAR"
+      flags[0]: "need_stream"
+      flags[1]: "toserver"
       pkt_engines[0].name: "payload"
       pkt_engines[1].name: "packet"
