@@ -1,0 +1,2 @@
+alert tcp any any -> any any (msg:"content offset stream_size"; flow:to_server; content:"suricata"; offset:4; stream_size:either,<,10000; sid:1;)
+alert tcp any any -> any any (msg:"content dsize stream_size"; flow:to_server; content:"suricata"; dsize:>10; stream_size:either,<,10000; sid:2;)

@@ -1,0 +1,30 @@
+pcap: ../streamsize-content-stream-only/input.pcap
+
+args:
+- -k none
+
+checks:
+  # content with offset + stream_size: packet and stream
+  - filter:
+      count: 2
+      match:
+        event_type: alert
+        alert.signature_id: 1
+  - filter:
+      count: 1
+      match:
+        event_type: alert
+        alert.signature_id: 1
+        pcap_cnt: 4
+  # content + dsize + stream_size: packet payload only
+  - filter:
+      count: 1
+      match:
+        event_type: alert
+        alert.signature_id: 2
+        pcap_cnt: 4
+  - filter:
+      count: 1
+      match:
+        event_type: alert
+        alert.signature_id: 2
