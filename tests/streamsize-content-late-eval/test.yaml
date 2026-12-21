@@ -1,0 +1,22 @@
+requires:
+  min-version: 9
+
+pcap: ../streamsize-content-stream-only/input.pcap
+
+args:
+- -k none
+
+checks:
+  # content + stream_size:server,<,5: stream_size is evaluated on the
+  # stream inspection packet, after the server replied, so no alert
+  - filter:
+      count: 0
+      match:
+        event_type: alert
+        alert.signature_id: 1
+  - filter:
+      count: 1
+      match:
+        event_type: alert
+        alert.signature_id: 2
+        pcap_cnt: 6

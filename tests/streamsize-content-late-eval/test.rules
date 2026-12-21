@@ -1,0 +1,2 @@
+alert tcp any any -> any any (msg:"content stream_size server small"; flow:to_server; content:"suricata"; stream_size:server,<,5; sid:1;)
+alert tcp any any -> any any (msg:"content only"; flow:to_server; content:"suricata"; sid:2;)
